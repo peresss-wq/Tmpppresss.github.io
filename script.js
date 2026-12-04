@@ -38,7 +38,8 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 
   var hero = document.querySelector('.hero');
   if (hero) {
-    for (var i = 0; i < 14; i++) {
+    var BUBBLES = window.matchMedia && window.matchMedia('(max-width:800px)').matches ? 6 : 14;
+    for (var i = 0; i < BUBBLES; i++) {
       var b = document.createElement('span');
       b.className = 'bubble';
       var size = (4 + Math.random() * 12).toFixed(1);
