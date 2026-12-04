@@ -51,3 +51,42 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
     }
   }
 })();
+
+/* ===== Musik latar: tombol nyalakan/matikan ===== */
+(function () {
+  var audio = document.getElementById('bgm');
+  var btn = document.getElementById('musicToggle');
+  if (!audio || !btn) return;
+  audio.volume = 0.35; /* backsound: pelan tapi masih terdengar jelas */
+
+  function setState(playing) {
+    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    btn.setAttribute('aria-label', playing ? 'Matikan musik latar' : 'Nyalakan musik latar');
+    try { localStorage.setItem('bgm-on', playing ? '1' : '0'); } catch (e) {}
+  }
+  function play() {
+    var p = audio.play();
+    if (p && p.catch) { p.catch(function () { /* autoplay ditahan browser: biarkan user klik tombol */ }); }
+    setState(true);
+  }
+  function stop() { audio.pause(); setState(false); }
+
+  btn.addEventListener('click', function () {
+    if (audio.paused) play(); else stop();
+  });
+
+  /* Jika sebelumnya dinyalakan, coba mulai lagi pada interaksi pertama (kebijakan autoplay) */
+  var saved = null;
+  try { saved = localStorage.getItem('bgm-on'); } catch (e) {}
+  if (saved === '1') {
+    var kick = function () {
+      window.removeEventListener('pointerdown', kick);
+      window.removeEventListener('keydown', kick);
+      window.removeEventListener('scroll', kick);
+      if (audio.paused) play();
+    };
+    window.addEventListener('pointerdown', kick, { once: false });
+    window.addEventListener('keydown', kick, { once: false });
+    window.addEventListener('scroll', kick, { passive: true, once: false });
+  }
+})();
