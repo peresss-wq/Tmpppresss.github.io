@@ -13,6 +13,18 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+
+  <!-- Watermark: stempel putar "a review by TempePeresss" -->
+  <div class="watermark-seal" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="sealArc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+      <circle class="seal-ring" cx="60" cy="60" r="57"/>
+      <circle class="seal-ring thin" cx="60" cy="60" r="50.5"/>
+      <text class="seal-text"><textPath href="#sealArc" startOffset="0" textLength="272" lengthAdjust="spacing">A REVIEW BY TEMPEPERESSS ✦ A REVIEW BY TEMPEPERESSS ✦ </textPath></text>
+      <text class="seal-star" x="60" y="63" text-anchor="middle">✦</text>
+      <path class="seal-wave" d="M42 74 q9 -7 18 0 t18 0"/>
+    </svg>
+  </div>
   <header class="topbar">
     <a class="brand" href="#top">THE READER'S LOG <span>✦</span></a>
     <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
@@ -26,6 +38,11 @@
   <main id="top">
     <section class="hero">
       <div class="hero-mist"></div>
+      <svg class="hero-tentacle" viewBox="0 0 300 460" aria-hidden="true">
+        <path d="M70 460 C48 380 84 340 74 286 C64 232 26 214 38 158 C48 110 96 80 148 92 C186 101 208 134 198 166 C189 196 154 208 130 192 C110 179 108 150 128 140"/>
+        <path d="M116 460 C104 412 126 382 118 342 C110 302 88 290 94 254"/>
+        <circle class="sucker" cx="60" cy="416" r="4.4"/><circle class="sucker" cx="64" cy="368" r="4.4"/><circle class="sucker" cx="70" cy="320" r="4"/><circle class="sucker" cx="62" cy="272" r="4"/><circle class="sucker" cx="46" cy="230" r="3.6"/><circle class="sucker" cx="40" cy="186" r="3.6"/><circle class="sucker" cx="52" cy="142" r="3.4"/><circle class="sucker" cx="80" cy="108" r="3.4"/><circle class="sucker" cx="120" cy="90" r="3.2"/><circle class="sucker" cx="160" cy="100" r="3.2"/><circle class="sucker" cx="188" cy="128" r="3"/><circle class="sucker" cx="194" cy="160" r="3"/>
+      </svg>
       <div class="hero-copy">
         <p class="eyebrow">A READER'S JOURNAL · NO. 07</p>
         <h1>Between Fire<br><em>and Tides</em></h1>
@@ -39,16 +56,23 @@
           <img src="assets/cover.jpg" alt="Sampul novel Sea Witch karya Seonji">
         </div>
         <span class="cover-note">A NOVEL BY SEONJI</span>
+        <span class="cover-stamp">✦ a review by TempePeresss ✦</span>
       </figure>
       <svg class="hero-ornament" viewBox="0 0 220 220" aria-hidden="true">
         <path d="M110 8 C72 48 72 72 110 110 C148 148 148 172 110 212 M8 110 C48 72 72 72 110 110 C148 148 172 148 212 110" />
         <circle cx="110" cy="110" r="62"/><circle cx="110" cy="110" r="88"/>
         <path d="M110 28v164M28 110h164M52 52l116 116M168 52L52 168"/>
       </svg>
+      <div class="hero-waves" aria-hidden="true">
+        <svg class="wave wave-1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q120 20 240 60 T480 60 T720 60 T960 60 T1200 60 T1440 60 T1680 60 T1920 60 T2160 60 T2400 60 T2640 60 T2880 60 V120 H0 Z"/></svg>
+        <svg class="wave wave-2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q120 20 240 60 T480 60 T720 60 T960 60 T1200 60 T1440 60 T1680 60 T1920 60 T2160 60 T2400 60 T2640 60 T2880 60 V120 H0 Z"/></svg>
+        <svg class="wave wave-3" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q120 20 240 60 T480 60 T720 60 T960 60 T1200 60 T1440 60 T1680 60 T1920 60 T2160 60 T2400 60 T2640 60 T2880 60 V120 H0 Z"/></svg>
+      </div>
     </section>
 
     <section class="paper-intro" id="review">
       <div class="paper-inner">
+        <div class="paper-watermark" aria-hidden="true">a review by TempePeresss</div>
         <div class="section-kicker">THE OPENING NOTE</div>
         <h2>When the sea remembers</h2>
         <p class="dropcap">Awalnya aku tidak berekspektasi terlalu banyak saat mulai membaca <i>Sea Witch</i>. Novel dengan unsur fantasi yang begitu kental, ditambah mitologi Nordik dan dunia yang cukup kompleks, biasanya bukan sesuatu yang menjadi prioritas bacaanku. Namun, ternyata aku justru dibuat penasaran dengan berbagai misteri dan petualangan di dalamnya. Tanpa terasa, aku terus mengikuti perjalanan Isk dan Iyora hingga halaman terakhir.</p>
@@ -61,6 +85,12 @@
 
     <section class="chapter-section" id="chapters">
       <div class="chapter-heading">
+        <svg class="rune-circle" viewBox="0 0 400 400" aria-hidden="true">
+          <defs><path id="rg" d="M200 16 l6.5 11 -6.5 5.5 6.5 11 M200 16 v27.5"/></defs>
+          <circle cx="200" cy="200" r="192"/><circle cx="200" cy="200" r="176"/><circle cx="200" cy="200" r="118"/>
+          <path d="M200 96 L290 252 H110 Z"/><path d="M200 304 L110 148 H290 Z"/>
+          <use href="#rg" transform="rotate(0 200 200)"/><use href="#rg" transform="rotate(30 200 200)"/><use href="#rg" transform="rotate(60 200 200)"/><use href="#rg" transform="rotate(90 200 200)"/><use href="#rg" transform="rotate(120 200 200)"/><use href="#rg" transform="rotate(150 200 200)"/><use href="#rg" transform="rotate(180 200 200)"/><use href="#rg" transform="rotate(210 200 200)"/><use href="#rg" transform="rotate(240 200 200)"/><use href="#rg" transform="rotate(270 200 200)"/><use href="#rg" transform="rotate(300 200 200)"/><use href="#rg" transform="rotate(330 200 200)"/>
+        </svg>
         <span class="section-kicker">THE JOURNEY</span>
         <h2>Fragments of a<br><em>remembered voyage</em></h2>
         <p>Enam babak, satu perjalanan panjang melintasi laut, waktu, dan ingatan.</p>
@@ -79,9 +109,15 @@
         </div>
       </article>
 
+      <div class="tendril-divider" aria-hidden="true">
+        <svg viewBox="0 0 240 70">
+          <path d="M10 40 C50 12 90 64 130 38 C160 19 186 26 196 40 C204 52 194 62 184 58 C176 55 176 45 184 43"/>
+          <circle class="sucker" cx="60" cy="33" r="2.6"/><circle class="sucker" cx="92" cy="44" r="2.6"/><circle class="sucker" cx="122" cy="36" r="2.4"/><circle class="sucker" cx="152" cy="27" r="2.4"/>
+        </svg>
+      </div>
       <div class="interlude">
         <img src="assets/apple.jpeg" alt="Lukisan apel merah dengan satu gigitan">
-        <div class="interlude-caption"><span>✦ &nbsp; THE APPLE OATH &nbsp; ✦</span><p>Sebuah janji sederhana di bawah langit yang dipenuhi cahaya aurora.</p></div>
+        <div class="interlude-caption"><svg class="apple-motif" viewBox="0 0 40 46" aria-hidden="true"><path class="apple-stem" d="M20 13 C19 8 20.5 4.5 23.5 2.5"/><path class="apple-body" d="M20 13.5 C11 7.5 2.5 14 3.5 24 C4.5 34.5 13 43 20 41 C27 43 35.5 34.5 36.5 24 C37.5 14 29 7.5 20 13.5 Z"/><path class="apple-leaf" d="M20.5 12 C21 6.5 25 2.5 31 2 C31.5 8 27 12.5 20.5 12 Z"/></svg><span>✦ &nbsp; THE APPLE OATH &nbsp; ✦</span><p>Sebuah janji sederhana di bawah langit yang dipenuhi cahaya aurora.</p></div>
       </div>
 
       <article class="chapter right">
@@ -97,10 +133,17 @@
         <div class="chapter-image aurora-image"><img src="assets/aurora.jpeg" alt="Cahaya aurora di atas hutan dan laut pada malam hari"></div>
       </article>
 
+      <div class="hearts-divider" aria-hidden="true">
+        <svg viewBox="0 0 132 44">
+          <g transform="translate(8,10)"><path class="heart-filled" d="M12 21 C12 21 3 14.5 3 8.8 C3 5.6 5.6 3.5 8.2 4.4 C9.8 5 11 6.4 12 8 C13 6.4 14.2 5 15.8 4.4 C18.4 3.5 21 5.6 21 8.8 C21 14.5 12 21 12 21 Z"/></g>
+          <g transform="translate(52,6) scale(1.22)"><path class="heart-given" d="M12 21 C12 21 3 14.5 3 8.8 C3 5.6 5.6 3.5 8.2 4.4 C9.8 5 11 6.4 12 8 C13 6.4 14.2 5 15.8 4.4 C18.4 3.5 21 5.6 21 8.8 C21 14.5 12 21 12 21 Z"/></g>
+          <g transform="translate(100,10)"><path class="heart-filled hb2" d="M12 21 C12 21 3 14.5 3 8.8 C3 5.6 5.6 3.5 8.2 4.4 C9.8 5 11 6.4 12 8 C13 6.4 14.2 5 15.8 4.4 C18.4 3.5 21 5.6 21 8.8 C21 14.5 12 21 12 21 Z"/></g>
+        </svg>
+      </div>
+
       <div class="wide-art"><img src="assets/storm-ship.jpeg" alt="Kapal layar diterjang badai dan tentakel raksasa dari laut"></div>
 
-      <article class="chapter left">
-        <div class="chapter-image"><img src="assets/sea-god.jpeg" alt="Lukisan klasik sosok dewa dalam suasana badai"></div>
+      <article class="chapter left text-only">
         <div class="chapter-text">
           <span class="chapter-no">III · THE PAIN OF BEING FORGOTTEN</span>
           <h3>Sepuluh tahun kemudian</h3>
@@ -113,12 +156,19 @@
         </div>
       </article>
 
+      <div class="tendril-divider" aria-hidden="true">
+        <svg viewBox="0 0 240 70">
+          <path d="M230 40 C190 12 150 64 110 38 C80 19 54 26 44 40 C36 52 46 62 56 58 C64 55 64 45 56 43"/>
+          <circle class="sucker" cx="180" cy="33" r="2.6"/><circle class="sucker" cx="148" cy="44" r="2.6"/><circle class="sucker" cx="118" cy="36" r="2.4"/><circle class="sucker" cx="88" cy="27" r="2.4"/>
+        </svg>
+      </div>
+
       <div class="quote-break">
         <span>✦ &nbsp; A NOTE IN THE MARGIN &nbsp; ✦</span>
         <blockquote>“Ada kalanya perhatian bercampur dengan keinginan untuk memiliki dan mengendalikan.”</blockquote>
       </div>
 
-      <article class="chapter right">
+      <article class="chapter right text-only">
         <div class="chapter-text">
           <span class="chapter-no">IV · TOXICITY, POWER IMBALANCE, AND THE PRICE OF LOVE</span>
           <h3>Di antara cinta dan kendali</h3>
@@ -127,11 +177,11 @@
           <p>Sementara itu, Iyora juga mengalami perkembangan yang menarik. Dari sosok yang awalnya tidak memahami manusia dan perasaannya, ia perlahan mengenal kasih sayang, kehilangan, dan berbagai hal yang membuat hubungan antarmanusia begitu rumit.</p>
           <p>Aku suka bagaimana Seonji mempertemukan dua karakter dengan cara pandang yang sangat berbeda. Iyora yang dianggap monster justru berkali-kali menunjukkan ketulusan dan sisi kemanusiaannya.</p>
         </div>
-        <div class="chapter-image"><img src="assets/hands.jpeg" alt="Detail lukisan dua tangan yang bertemu"></div>
       </article>
 
       <article class="chapter left final-chapter">
-        <div class="chapter-image storm-detail"><img src="assets/storm-ship.jpeg" alt="Laut bergelora dan kapal di tengah badai"></div>
+        <!-- Ilustrasi perang Ragnarok (lukisan awal abad ke-20, domain public; sumber: ancient-origins.net) -->
+        <div class="chapter-image storm-detail"><img src="assets/ragnarok.jpg" alt="Ilustrasi perang Ragnarok: dewa Nordik bertempur melawan bangsa raksasa dan Fenrir di akhir dunia"></div>
         <div class="chapter-text">
           <span class="chapter-no">V · RAGNAROK AND REDEMPTION</span>
           <h3>Ketika takdir membesar</h3>
@@ -143,8 +193,7 @@
         </div>
       </article>
 
-      <div class="quiet-ending">
-        <div class="quiet-art"><img src="assets/aurora.jpeg" alt="Aurora membentang di langit malam"></div>
+      <div class="quiet-ending text-only">
         <div class="quiet-copy">
           <span class="chapter-no">VI · THE QUIET ENDING</span>
           <h3>Jalan pulang</h3>
@@ -191,14 +240,28 @@
           <blockquote>“Because life and death alike were an endless voyage.”</blockquote>
           <span>— SEONJI, <i>SEA WITCH</i></span>
         </div>
+        <div class="verdict-anchor" aria-hidden="true">
+          <svg viewBox="0 0 60 84">
+            <circle cx="30" cy="10" r="6.5"/>
+            <path d="M30 17 V64"/>
+            <path d="M18 28 H42"/>
+            <path d="M10 48 C10 66 22 76 30 78 C38 76 50 66 50 48"/>
+            <path d="M10 48 l-5 8 M10 48 l8 3 M50 48 l5 8 M50 48 l-8 3"/>
+          </svg>
+        </div>
         <div class="final-rating"><span>PERSONAL RATE</span><strong>9.7 <small>/ 10</small></strong></div>
       </div>
     </section>
   </main>
 
+  <div class="sea-divider" aria-hidden="true">
+    <svg class="wave wave-foot" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q120 20 240 60 T480 60 T720 60 T960 60 T1200 60 T1440 60 T1680 60 T1920 60 T2160 60 T2400 60 T2640 60 T2880 60 V120 H0 Z"/></svg>
+  </div>
+
   <footer>
     <span>THE READER'S LOG</span>
     <span>BETWEEN FIRE AND TIDES · A SEA WITCH REVIEW</span>
+    <span class="footer-watermark">✦ a review by TempePeresss ✦</span>
     <a href="#top">BACK TO THE SURFACE ↑</a>
   </footer>
   <script src="script.js"></script>
