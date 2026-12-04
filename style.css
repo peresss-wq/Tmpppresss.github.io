@@ -156,3 +156,26 @@ html,body{overflow-x:clip}
 .wave-2{display:none}
 .hero h1 em,.final-rating strong{animation:none}
 }
+
+/* ===== Spoiler warning + music toggle (rebuild PDF) ===== */
+.spoiler-banner{position:relative;z-index:60;background:#1a0505;border-bottom:1px solid rgba(255,60,60,.35);padding:10px 44px 10px 16px;text-align:center}
+.spoiler-banner .blink-text{display:inline-block;font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:clamp(.78rem,2.4vw,.95rem);letter-spacing:.06em;line-height:1.5;color:#ff4d4d;text-shadow:0 0 12px rgba(255,40,40,.45);animation:spoilerBlink 2.8s ease-in-out infinite}
+@keyframes spoilerBlink{0%,100%{opacity:1}50%{opacity:.25}}
+@media(max-width:800px),(pointer:coarse){.spoiler-banner .blink-text{animation-duration:3.6s;text-shadow:none}}
+@media(prefers-reduced-motion:reduce){.spoiler-banner .blink-text{animation:none;opacity:1}}
+
+.music-toggle{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(173,140,91,.55);border-radius:999px;background:rgba(16,39,44,.82);color:#c5a77a;cursor:pointer;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);transition:transform .2s ease,background .2s ease}
+.music-toggle:hover{transform:translateY(-2px);background:rgba(16,39,44,.95)}
+.music-toggle .ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.music-toggle .ic-mute{display:none}
+.music-toggle .music-label{font-family:"IM Fell English",Georgia,serif;font-style:italic;font-size:.72rem;letter-spacing:.12em;text-transform:lowercase}
+.music-toggle[aria-pressed="true"] .ic-note{display:none}
+.music-toggle[aria-pressed="true"] .ic-mute{display:block}
+.music-toggle[aria-pressed="true"]{color:#e9ddc8;box-shadow:0 0 0 1px rgba(233,221,200,.15),0 6px 18px rgba(0,0,0,.35)}
+.music-toggle[aria-pressed="true"] .ic-note{animation:noteBounce 1.6s ease-in-out infinite}
+@keyframes noteBounce{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}60%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){.music-toggle[aria-pressed="true"] .ic-note{animation:none}}
+@media(max-width:800px){.music-toggle{left:12px;bottom:12px;padding:8px 11px}}
+
+/* topbar mengikuti alarm spoiler di atas (tidak lagi overlay ke hero) */
+.topbar{position:relative;z-index:40}
