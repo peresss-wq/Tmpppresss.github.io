@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -265,6 +265,16 @@
     <p class="design-credit">Web design by TempePeresss</p>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <audio id="floral-music" src="img/music.mp3" loop preload="none"></audio>
+  <button class="music-button" id="music-toggle" type="button" aria-label="Musik latar" aria-pressed="false" aria-describedby="music-status">
+    <svg class="music-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M13 21.7V8.8l11-2.6v12.2M13 11.8l11-2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="9.8" cy="22.3" rx="3.4" ry="2.5" transform="rotate(-18 9.8 22.3)" fill="currentColor"/>
+      <ellipse cx="20.8" cy="19.1" rx="3.4" ry="2.5" transform="rotate(-18 20.8 19.1)" fill="currentColor"/>
+      <path class="music-slash" d="M5.5 5.5l21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <span id="music-status" class="visually-hidden" role="status" aria-live="polite"></span>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

@@ -42,3 +42,60 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
   items.forEach(function (el) { io.observe(el); });
 })();
+
+/* Music starts only on an explicit visitor gesture; keep the switch in sync
+   with actual playback, including failed or interrupted play requests. */
+(function () {
+  'use strict';
+  var audio = document.getElementById('floral-music');
+  var button = document.getElementById('music-toggle');
+  var status = document.getElementById('music-status');
+  if (!audio || !button) return;
+  audio.volume = 0.35;
+  var pending = false;
+  var request = 0;
+  function sync() {
+    button.setAttribute('aria-pressed', audio.paused ? 'false' : 'true');
+  }
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  audio.addEventListener('error', function () {
+    request++;
+    pending = false;
+    audio.pause();
+    sync();
+    if (status) status.textContent = 'Musik tidak dapat diputar. Coba lagi.';
+  });
+  button.addEventListener('click', function () {
+    if (pending || !audio.paused) {
+      request++;
+      pending = false;
+      audio.pause();
+      sync();
+      if (status) status.textContent = '';
+      return;
+    }
+    pending = true;
+    var current = ++request;
+    if (status) status.textContent = '';
+    var playPromise;
+    try { playPromise = audio.play(); }
+    catch (error) {
+      pending = false;
+      sync();
+      if (status) status.textContent = 'Musik tidak dapat diputar. Coba lagi.';
+      return;
+    }
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(function () {
+        if (current === request) { pending = false; sync(); }
+      }).catch(function () {
+        if (current === request) {
+          pending = false;
+          sync();
+          if (status) status.textContent = 'Musik tidak dapat diputar. Coba lagi.';
+        }
+      });
+    } else { pending = false; sync(); }
+  });
+})();
