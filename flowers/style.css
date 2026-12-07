@@ -293,7 +293,7 @@ figure{margin:0}
 /* Preserve each complete original panel, with separate, uncropped frames. */
 .plate{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.78fr);align-items:center;gap:20px;width:100%}
 .portrait,.bloom{position:static;width:100%;height:auto;aspect-ratio:auto;border-radius:2px;overflow:visible;outline-offset:5px}
-.portrait img,.bloom img{display:block;width:100%;height:auto;object-fit:contain;transform:none!important}
+.portrait img,.bloom img{display:block;width:100%;height:auto;object-fit:contain;transform:none}
 .bloom{align-self:end;margin-bottom:18px}
 .theme-erna .bloom{align-self:start;margin-top:28px;margin-bottom:0}
 .theme-odette .bloom{align-self:center}
@@ -307,4 +307,64 @@ figure{margin:0}
  .bloom{margin-bottom:10px}
  .theme-erna .bloom,.theme-leonor .bloom{margin-top:16px}
  .hero-botanical{width:75px;opacity:.35}
+}
+
+/* A rose-garden opening softly dissolves into the journal paper. */
+.hero{background:var(--ivory)}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(253,250,243,.67) 0%,rgba(253,250,243,.76) 57%,var(--ivory) 100%),url('img/rose-garden.jpeg') center top / cover no-repeat;
+}
+.hero-inner{z-index:4}
+.hero-botanical,.corner{z-index:2}
+
+/* Botanical plates remain in their original order. Portraits are contained,
+   never clipped: the oval is a frame around the entire original image. */
+.portrait{
+  position:relative;isolation:isolate;
+  aspect-ratio:4 / 5;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;
+  padding:17% 14%;border-radius:50%;overflow:visible;
+  border:5px ridge #d6ba7e;outline:1px solid #b99760;outline-offset:3px;
+  background:radial-gradient(ellipse at 38% 25%,#fffdf6 0%,#eee0c7 62%,#cbb28c 100%);
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.95),inset 0 -7px 12px rgba(103,69,38,.28),0 10px 0 -5px #ad895f,0 20px 28px rgba(89,55,51,.22);
+}
+.portrait::before,.portrait::after{
+  content:"";position:absolute;inset:5px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(255,251,231,.9);box-shadow:0 1px 2px rgba(116,82,48,.4);
+}
+.portrait::after{inset:10px;border-color:rgba(168,129,76,.55);box-shadow:none}
+.portrait > img:not(.frame-flowers){
+  position:relative;z-index:1;width:auto;height:auto;max-width:100%;max-height:100%;
+  object-fit:contain;box-shadow:0 3px 9px rgba(74,49,40,.2);transform:none;
+}
+.portrait > .frame-flowers{
+  position:absolute;z-index:3;left:50%;bottom:-10%;width:108%;height:auto;max-height:none;
+  pointer-events:none;transform:translateX(-50%);object-fit:contain;
+}
+.bloom{z-index:1}
+
+/* Floral photographs wash softly into the edges, leaving prose on clean paper. */
+.character::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,var(--tint) 0%,rgba(253,250,243,.78) 53%,var(--ivory) 100%),var(--flower-bg) left center / cover no-repeat;
+  opacity:.32;
+}
+.theme-layla{--flower-bg:url('img/layla-flower.png')}
+.theme-erna{--flower-bg:url('img/erna-flower.png')}
+.theme-odette{--flower-bg:url('img/odette-flower.png')}
+.theme-leonor{--flower-bg:url('img/leonor-flower.png')}
+.character .wrap{z-index:2}
+.copy{position:relative}
+/* Tiny ornaments sway, never the photographs or reading content. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .portrait > .frame-flowers{animation:flower-sway 6s ease-in-out infinite;transform-origin:50% 85%}
+ @keyframes flower-sway{0%,100%{transform:translateX(-50%) rotate(-1deg)}50%{transform:translateX(-50%) rotate(1deg)}}
+}
+@media(max-width:900px){.character .wrap{gap:72px}}
+@media(max-width:560px){
+ .portrait{border-width:4px;padding:17% 14%;outline-offset:2px}
+ .portrait::before{inset:3px}.portrait::after{inset:7px}
+ .portrait > .frame-flowers{bottom:-9%}
+ .character .wrap{gap:54px}
+ .hero::before{background-position:center top}
 }
