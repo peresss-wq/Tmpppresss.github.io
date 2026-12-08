@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030407">
+  <meta name="description" content="HOLOFLORA — laboratorium botani digital interaktif. Jelajahi spesimen bunga holografik tiga dimensi.">
+  <title>HOLOFLORA — The Holographic Botanical Laboratory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Holoflora beranda"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>HOLO<span>FLORA</span><small>BOTANICAL LABORATORY</small></span></a>
+      <div class="header-center"><span class="status-dot"></span> DIGITAL BOTANICAL ARCHIVE <span class="header-divider">/</span> COLLECTION 01</div>
+      <div class="header-right"><span class="live-dot"></span> SYSTEM ONLINE <span class="header-version">VER. 01.04</span></div>
+    </header>
+
+    <main id="top">
+      <div class="page-heading"><div><div class="eyebrow"><span class="dash"></span> THE HOLOGRAPHIC BOTANICAL LABORATORY <span class="heading-id">/ PROJECT HF-01</span></div><h1>Nature, <em>reimagined.</em></h1><p>Menjelajahi keindahan botani di antara sains dan cahaya.</p></div><div class="page-index"><span>EXPLORATION / 001</span><strong>THE DIGITAL<br>HERBARIUM</strong></div></div>
+
+      <div class="lab">
+        <aside class="left-panel panel">
+          <div class="panel-heading"><span>01 / SPECIMEN PROFILE</span><span class="tiny-cross">✳</span></div>
+          <div class="specimen-name"><span class="micro">CURRENT SPECIMEN</span><h2 id="spec-name">LUMINA</h2><div class="scientific" id="spec-latin">Lumina crystallis</div></div>
+          <div class="accent-rule"><i></i></div>
+          <p class="spec-description" id="spec-desc"></p>
+          <div class="data-title">BIOLOGICAL DATA <span>+</span></div>
+          <dl class="data-list"><div><dt>FAMILY</dt><dd id="spec-family"></dd></div><div><dt>STRUCTURE</dt><dd id="spec-structure"></dd></div><div><dt>ORIGIN</dt><dd id="spec-origin"></dd></div><div><dt>LIGHT EMISSION</dt><dd id="spec-emission"></dd></div></dl>
+          <div class="profile-note"><span class="profile-symbol">✧</span><div><b>FIELD NOTE / 001</b><p>Spesimen digital konseptual. Klasifikasi dan data adalah bagian dari dunia fiksi HOLOFLORA.</p></div></div>
+          <div class="left-bottom"><span>ARCHIVE NO.</span><b id="spec-archive">HF — 001</b><div class="barcode" aria-hidden="true"></div></div>
+        </aside>
+
+        <section class="viewport" aria-label="Visualisasi spesimen 3D">
+          <div id="scene" class="scene" aria-label="Objek bunga 3D interaktif"></div>
+          <div class="vignette" aria-hidden="true"></div>
+          <div class="viewport-top"><span><i class="live-dot"></i> LIVE RENDER <span class="subtle">/ REALTIME 3D</span></span><span id="view-label">SPECIMEN 001</span></div>
+          <div class="crosshair crosshair-tl"></div><div class="crosshair crosshair-tr"></div><div class="crosshair crosshair-bl"></div><div class="crosshair crosshair-br"></div>
+          <div class="axis-label axis-y">Y &nbsp; 0.9271</div><div class="axis-label axis-x">X &nbsp; 0.4738</div>
+          <div class="annotation annotation-top" aria-hidden="true"><span>01</span><i></i><div>FOLIAR STRUCTURE<small>TRANSLUCENT / IRIDESCENT</small></div></div>
+          <div class="annotation annotation-mid" aria-hidden="true"><span>02</span><i></i><div>FLORAL CORE<small>LUMINESCENT CENTER</small></div></div>
+          <div class="viewport-bottom"><div><span class="ring-icon">◌</span><span>DRAG TO ROTATE <b>·</b> SCROLL TO ZOOM</span></div><span>HOLO-SCAN <strong>ACTIVE</strong></span></div>
+          <div id="scene-error" class="scene-error" hidden>Visualisasi 3D tidak dapat dimuat. Pastikan browser mendukung WebGL dan coba muat ulang halaman.</div>
+        </section>
+
+        <aside class="right-panel panel">
+          <div class="panel-heading"><span>02 / CONTROL MODULE</span><span class="tiny-cross">✳</span></div>
+          <div class="right-section"><div class="section-kicker">SPECIMEN INFORMATION <span>01</span></div><div class="scan-id"><span class="scan-box">✳</span><div><b id="right-name">LUMINA</b><small id="right-latin">LUMINA CRYSTALLIS</small></div><span class="verified">VERIFIED</span></div></div>
+          <div class="right-section"><div class="section-kicker">HOLOGRAM COLOR <span>02</span></div><div class="swatches" aria-label="Warna hologram"><button class="swatch selected" data-color="spectrum" aria-label="Spektrum asli" aria-pressed="true" title="Spektrum asli"><span class="spectrum"></span></button><button class="swatch" data-color="cyan" aria-label="Cyan" aria-pressed="false" title="Cyan"><span class="cyan"></span></button><button class="swatch" data-color="violet" aria-label="Violet" aria-pressed="false" title="Violet"><span class="violet"></span></button><button class="swatch" data-color="amber" aria-label="Amber" aria-pressed="false" title="Amber"><span class="amber"></span></button><button class="swatch" data-color="ice" aria-label="Ice blue" aria-pressed="false" title="Ice blue"><span class="ice"></span></button></div><p class="helper">Pilih spektrum cahaya hologram.</p></div>
+          <div class="right-section settings"><div class="section-kicker">VISUALIZATION SETTINGS <span>03</span></div><label class="setting"><span>Particles<small>Partikel cahaya ambien</small></span><input type="checkbox" id="particle-toggle" checked><span class="switch" aria-hidden="true"></span></label><label class="setting"><span>Examination mode<small>Pisahkan struktur bunga</small></span><input type="checkbox" id="explode-toggle"><span class="switch" aria-hidden="true"></span></label><label class="setting"><span>Anatomy guide<small>Tampilkan bagian spesimen</small></span><input type="checkbox" id="anatomy-toggle"><span class="switch" aria-hidden="true"></span></label></div>
+          <div id="anatomy" class="anatomy" hidden><div class="anatomy-heading">ANATOMY / <span>STRUCTURAL VIEW</span></div><div><b>01</b><span>Kelopak <small>Lapisan transparan yang menangkap cahaya.</small></span></div><div><b>02</b><span>Inti bunga <small>Pusat cahaya dan susunan benang sari.</small></span></div><div><b>03</b><span>Batang &amp; daun <small>Struktur penyangga bercahaya.</small></span></div></div>
+          <button id="reset-view" class="reset-button" type="button"><span>↺</span> RESET VIEW <span>↗</span></button>
+          <div class="system-readout"><span class="live-dot"></span> RENDER ENGINE <b id="render-status">INITIALIZING</b></div>
+        </aside>
+      </div>
+
+      <section class="collection"><div class="collection-head"><div><span class="micro">THE COLLECTION</span><h2>Choose your specimen<span>.</span></h2></div><p>04 SPECIMENS <span>/</span> SELECT TO EXPLORE</p></div><div class="specimen-list" role="group" aria-label="Pilih spesimen">
+        <button class="specimen-card active" data-specimen="lumina" aria-pressed="true"><span class="card-number">01 <i>↗</i></span><span class="mini-flower lumina-mini" aria-hidden="true">✳</span><span><b>LUMINA</b><small>THE CRYSTAL BLOOM</small></span><span class="card-code">HF / 001</span></button>
+        <button class="specimen-card" data-specimen="noctis" aria-pressed="false"><span class="card-number">02 <i>↗</i></span><span class="mini-flower noctis-mini" aria-hidden="true">✶</span><span><b>NOCTIS</b><small>THE VIOLET VEIL</small></span><span class="card-code">HF / 002</span></button>
+        <button class="specimen-card" data-specimen="aurelia" aria-pressed="false"><span class="card-number">03 <i>↗</i></span><span class="mini-flower aurelia-mini" aria-hidden="true">✺</span><span><b>AURELIA</b><small>THE GOLDEN RADIANCE</small></span><span class="card-code">HF / 003</span></button>
+        <button class="specimen-card" data-specimen="glacia" aria-pressed="false"><span class="card-number">04 <i>↗</i></span><span class="mini-flower glacia-mini" aria-hidden="true">✷</span><span><b>GLACIA</b><small>THE FROZEN STAR</small></span><span class="card-code">HF / 004</span></button>
+      </div></section>
+    </main>
+    <footer class="footer"><span><i class="live-dot"></i> ALL SYSTEMS OPERATIONAL</span><span>RENDERING THE IMPOSSIBLE <i>✳</i></span><span id="coordinates">X 00.00 &nbsp; Y 00.00 &nbsp; Z 00.00</span><span>© HOLOFLORA LAB / 2026</span></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
