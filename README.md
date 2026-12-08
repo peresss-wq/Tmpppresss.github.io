@@ -1,20 +1,15 @@
-# Between Fire and Tides — Sea Witch Review
+# Flowers That Tell Her Story
 
-A responsive, single-page Indonesian book-review website.
+A floral editorial for Solche Fanssy, featuring original content by needcoganinmylife and web design by TempePeresss.
 
 ## Run locally
-Open `index.html` in a browser, or run a local server from this directory:
+
+From the repository root, start a local server:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+Open `http://localhost:8000/flowers/` in a browser. The published page is at https://peresss-wq.github.io/Tmpppresss.github.io/flowers/.
 
-## Files
-- `index.html` — page content and semantic structure
-- `style.css` — responsive editorial styling
-- `script.js` — mobile navigation
-- `assets/` — user-provided cover, antique paper, and reference images
-
-Decorative ornaments are original inline SVG/CSS elements. No third-party illustration packs are included.
+The website's HTML, CSS, JavaScript, images, and background music are in the `flowers/` directory.
