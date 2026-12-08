@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111112">
+  <meta name="description" content="ÉCLAT — a real-time 3D character fashion studio prototype.">
+  <title>ÉCLAT — Character Fashion Studio</title><link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/jsm/"}}</script>
+</head>
+<body>
+  <header class="topbar"><a class="logo" href="#">ÉCLAT<span> / STUDIO</span></a><div class="top-center">THE CHARACTER ATELIER <span>—</span> EDITION 01</div><div class="top-right"><span class="online-dot"></span> 3D PROTOTYPE <button id="save-look" type="button">SAVE LOOK <span>↗</span></button></div></header>
+  <main class="workspace">
+    <aside class="sidebar"><div class="side-heading"><span>YOUR ATELIER</span><span>01 — 05</span></div><h1>A study<br><i>in you.</i></h1><p>Shape a character, make it yours.</p><nav class="category-nav" aria-label="Studio categories"><button class="category active" data-tab="face" type="button"><span class="nav-icon">◉</span><span>Face</span><small>01</small></button><button class="category" data-tab="hair" type="button"><span class="nav-icon">∿</span><span>Hair</span><small>02</small></button><button class="category" data-tab="wardrobe" type="button"><span class="nav-icon">◇</span><span>Wardrobe</span><small>03</small></button><button class="category" data-tab="body" type="button"><span class="nav-icon">⌘</span><span>Body</span><small>04</small></button><button class="category" data-tab="studio" type="button"><span class="nav-icon">◌</span><span>Photo studio</span><small>05</small></button></nav><div class="sidebar-bottom"><span>✳</span><div>THE BEAUTY IS IN<br><b>THE DETAILS.</b></div></div></aside>
+    <section class="viewport" aria-label="3D character viewport"><div id="stage"></div><div class="stage-top"><span><i class="online-dot"></i> LIVE 3D VIEW</span><span>DRAG TO ROTATE &nbsp; / &nbsp; SCROLL TO ZOOM</span></div><div class="stage-index"><span>É / 01</span><small>DIGITAL<br>FORM</small></div><div class="stage-bottom"><div><span>STUDIO SESSION</span><strong>001 <i>/ 001</i></strong></div><div class="view-buttons" role="group" aria-label="Camera view"><button data-view="front" class="selected" type="button">FULL</button><button data-view="face" type="button">FACE</button><button data-view="side" type="button">SIDE</button><button data-view="back" type="button">BACK</button></div></div><div id="status" role="status" aria-live="polite"></div></section>
+    <aside class="editor" aria-label="Customization controls"><div class="editor-header"><span>THE DETAILS</span><span>ÉCLAT / 01</span></div><div class="editor-inner"><p class="editor-kicker" id="editor-kicker">01 / SCULPT</p><h2 id="editor-title">Face <i>studio</i></h2><p class="editor-subtitle" id="editor-subtitle">Subtle refinements, entirely yours.</p><div id="controls" aria-live="polite"></div></div><div class="editor-footer"><span>REAL-TIME 3D</span><span><i class="online-dot"></i> LIVE</span></div></aside>
+  </main>
+  <section class="catalog"><div class="catalog-heading"><div><span id="catalog-kicker">THE CURATED EDIT</span><h2 id="catalog-title">Your <i>palette.</i></h2></div><span id="catalog-count">01 — 05</span></div><div id="catalog-items" class="catalog-items"></div></section>
+  <footer class="footer"><span>ÉCLAT © 2026</span><span>A CHARACTER ATELIER / PROTOTYPE</span><span>3D ASSETS BY MAKEHUMAN &amp; CHARACTERCREATOR</span></footer>
+  <div class="mobile-categories" aria-label="Studio categories"><button data-tab="face" class="active">◉<span>Face</span></button><button data-tab="hair">∿<span>Hair</span></button><button data-tab="wardrobe">◇<span>Wardrobe</span></button><button data-tab="body">⌘<span>Body</span></button><button data-tab="studio">◌<span>Studio</span></button></div>
+  <div id="toast" role="status" aria-live="polite"></div><div id="ui" hidden></div>
+  <script>
+    window.addEventListener('error', function (event) {
+      if (!window.__ready) {
+        var status = document.getElementById('status');
+        status.className = 'error';
+        status.textContent = 'The 3D studio could not start. Check WebGL support, your connection and available memory, then reload.';
+      }
+    });
+  </script>
+  <script type="module" src="main.js"></script><script type="module" src="studio.js"></script>
+</body>
+</html>
