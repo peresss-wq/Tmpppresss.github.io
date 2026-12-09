@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfaf3">
+  <meta name="description" content="Flowers That Tell Her Story — sebuah persembahan floral untuk empat perempuan ciptaan Solche: Layla, Erna, Odette, dan Leonor.">
+  <title>Flowers That Tell Her Story — Solche Fanssy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+  <!-- ====== SVG ornament library ====== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="petal" viewBox="0 0 24 24"><path d="M12 2c5 5 7 10 0 20-7-10-5-15 0-20z"/></symbol>
+      <symbol id="corner" viewBox="0 0 140 140">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 132C14 104 30 88 52 78c26-12 40-30 46-58"/>
+          <path d="M30 108c-10-2-16-10-17-20 10 1 17 8 17 20z"/>
+          <path d="M52 78c-10-2-16-10-17-20 10 1 17 8 17 20z"/>
+          <path d="M74 56c-9-3-14-11-14-20 9 2 14 9 14 20z"/>
+          <path d="M98 30c-8-4-12-12-11-21 8 3 12 10 11 21z"/>
+          <circle cx="98" cy="9" r="2.6"/>
+          <circle cx="52" cy="78" r="2"/>
+          <path d="M8 132c14 2 26-2 34-12" opacity=".7"/>
+          <path d="M42 120c-6 6-14 8-22 6" opacity=".7"/>
+        </g>
+      </symbol>
+      <symbol id="rose" viewBox="0 0 48 48">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M24 25c-3-1-5-4-4-7 1-4 5-6 9-5 5 1 8 5 7 10-1 6-6 10-12 9-7-1-12-7-11-14 1-8 8-13 15-12 6 1 10 5 11 10"/>
+          <path d="M24 25c-2 0-3-2-3-4s2-3 4-3 3 2 3 4-2 3-4 3z"/>
+          <path d="M24 25c0-1 1-2 2-2"/>
+          <path d="M13 36c-3 4-8 6-12 6 1-4 4-8 9-9"/>
+        </g>
+      </symbol>
+      <symbol id="sprig" viewBox="0 0 60 130">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 126C30 92 30 52 30 10"/>
+          <path d="M30 100c-10-3-16-11-16-21 10 2 16 10 16 21z"/>
+          <path d="M30 100c10-3 16-11 16-21-10 2-16 10-16 21z"/>
+          <path d="M30 68c-10-3-16-11-16-21 10 2 16 10 16 21z"/>
+          <path d="M30 68c10-3 16-11 16-21-10 2-16 10-16 21z"/>
+          <path d="M30 38c-8-3-13-9-13-17 8 1 13 8 13 17z"/>
+          <path d="M30 38c8-3 13-9 13-17-8 1-13 8-13 17z"/>
+        </g>
+      </symbol>
+      <symbol id="lily" viewBox="0 0 64 96">
+        <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 94C32 66 32 38 32 12"/>
+          <path d="M32 62c-9-2-14-9-14-18 8 1 13 8 14 18z"/>
+          <path d="M32 62c9-2 14-9 14-18-8 1-13 8-14 18z"/>
+          <path d="M32 40c-9-2-14-9-14-18 8 1 13 8 14 18z"/>
+          <path d="M32 40c9-2 14-9 14-18-8 1-13 8-14 18z"/>
+          <circle cx="32" cy="9" r="3"/>
+        </g>
+      </symbol>
+      <symbol id="flourish" viewBox="0 0 220 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M6 12h72M142 12h72"/>
+          <path d="M110 5l6 7-6 7-6-7z"/>
+          <circle cx="90" cy="12" r="2.4"/><circle cx="130" cy="12" r="2.4"/>
+          <path d="M82 12c-5 0-8-2.5-8-6M138 12c5 0 8-2.5 8-6" opacity=".65"/>
+        </g>
+      </symbol>
+      <symbol id="chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- floating petals (filled by script.js) -->
+  <!-- ====== HERO ====== -->
+  <header class="hero">
+    <div class="petals" aria-hidden="true"></div>
+    <img class="hero-botanical botanical-left" src="img/botanical.png" alt="" aria-hidden="true">
+    <img class="hero-botanical botanical-right" src="img/botanical.png" alt="" aria-hidden="true">
+    <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg>
+    <svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+
+    <div class="hero-inner">
+      <p class="channel-mark reveal">
+        <span class="rule" aria-hidden="true"></span>
+        <span class="mark-text">SOLCHE&nbsp;FANSSY</span>
+        <span class="rule" aria-hidden="true"></span>
+      </p>
+
+      <p class="hero-edition reveal">A botanical collection &nbsp; / &nbsp; No. 01</p>
+      <h1 class="reveal">Flowers That Tell <em>Her Story</em></h1>
+
+      <p class="subtitle reveal">Beautiful flowers that symbolize the beautiful women created by Solche.</p>
+
+      <svg class="flourish hero-flourish reveal" aria-hidden="true"><use href="#flourish"/></svg>
+
+      <p class="author-credit reveal">A floral tribute by <strong>needcoganinmylife</strong></p>
+
+      <nav class="contents reveal" aria-label="Daftar karakter">
+        <a href="#layla">Layla</a><span aria-hidden="true">·</span>
+        <a href="#erna">Erna</a><span aria-hidden="true">·</span>
+        <a href="#odette">Odette</a><span aria-hidden="true">·</span>
+        <a href="#leonor">Leonor</a>
+      </nav>
+
+      <a class="scroll-hint reveal" href="#layla">
+        <span>Begin Her Story</span>
+        <svg class="chev" aria-hidden="true"><use href="#chev"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="collection-intro">
+      <span class="intro-line" aria-hidden="true"></span>
+      <p>Four women <i>·</i> Four flowers <i>·</i> Four stories</p>
+      <span class="intro-line" aria-hidden="true"></span>
+    </div>
+
+    <!-- ====== LAYLA ====== -->
+    <section class="character theme-layla" id="layla">
+      <svg class="bg-rose" aria-hidden="true"><use href="#rose"/></svg>
+      <svg class="sprig sprig-a" aria-hidden="true"><use href="#sprig"/></svg>
+      <div class="wrap">
+        <div class="plate reveal">
+          <img class="plate-vine" src="img/botanical-engraving.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="plate-mark" aria-hidden="true">Botanical<br>portrait</span>
+          <figure class="portrait">
+            <img src="img/layla-portrait.jpeg" alt="Ilustrasi Layla dengan hiasan bulu putih dan mutiara" width="736" height="1308">
+            <img class="frame-flowers" src="img/layla-ornament.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </figure>
+          <figure class="bloom">
+            <img src="img/layla-flower.png" alt="Bunga mawar Great Maiden's Blush berwarna merah muda pucat" width="269" height="315" loading="lazy" decoding="async">
+            <figcaption>FLORA &nbsp; / &nbsp; <i>Rosa alba</i></figcaption>
+          </figure>
+          <svg class="plate-connector" viewBox="0 0 180 150" aria-hidden="true"><path d="M5 140C37 126 38 65 96 54S151 22 171 6M78 59c-18-4-22-14-22-23 14 1 24 9 22 23ZM111 50c2-15 12-22 23-21-2 13-11 20-23 21ZM36 111c-12-1-17-7-18-15 9 0 16 5 18 15Z"/></svg>
+          <svg class="rose-orn" aria-hidden="true"><use href="#rose"/></svg>
+        </div>
+        <div class="copy reveal">
+          <p class="no">No. I</p>
+          <h2>Layla</h2>
+          <p class="flower-name">Great Maiden's Blush</p>
+          <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+          <p class="lead">Maiden's Blush (sering juga disebut Great Maiden's Blush) adalah Bunga mawar dengan warna merah muda pucat yang melambangkan ketulusan, keanggunan, dan rasa kagum yang lembut.</p>
+          <p>Dalam bahasa bunga (floriography) era Victoria, mawar Maiden's Blush berarti &quot;Jika kamu mencintaiku, kamu akan mengetahuinya&quot; (&quot;If you love me, you will find it out &quot;). Makna ini juga erat kaitannya dengan cinta yang polos, kasih sayang yang baru tumbuh, dan rasa malu-malu karena kelopaknya berwarna merah muda lembut seperti rona pipi.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span class="pearl"></span>
+      <svg class="flourish"><use href="#flourish"/></svg>
+      <span class="pearl"></span>
+    </div>
+
+    <!-- ====== ERNA ====== -->
+    <section class="character theme-erna flip" id="erna">
+      <svg class="bg-rose" aria-hidden="true"><use href="#rose"/></svg>
+      <svg class="sprig sprig-a" aria-hidden="true"><use href="#lily"/></svg>
+      <div class="wrap">
+        <div class="plate reveal">
+          <img class="plate-vine" src="img/botanical-engraving.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="plate-mark" aria-hidden="true">Botanical<br>portrait</span>
+          <figure class="portrait">
+            <img src="img/erna-portrait.jpeg" alt="Ilustrasi Erna memakai topi dengan pita biru" width="736" height="736" loading="lazy" decoding="async">
+            <img class="frame-flowers" src="img/erna-ornament.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </figure>
+          <figure class="bloom">
+            <img src="img/erna-flower.png" alt="Bunga Lily of the Valley berwarna putih" width="269" height="316" loading="lazy" decoding="async">
+            <figcaption>FLORA &nbsp; / &nbsp; <i>Convallaria majalis</i></figcaption>
+          </figure>
+          <svg class="plate-connector" viewBox="0 0 180 150" aria-hidden="true"><path d="M5 140C37 126 38 65 96 54S151 22 171 6M78 59c-18-4-22-14-22-23 14 1 24 9 22 23ZM111 50c2-15 12-22 23-21-2 13-11 20-23 21ZM36 111c-12-1-17-7-18-15 9 0 16 5 18 15Z"/></svg>
+          <svg class="rose-orn" aria-hidden="true"><use href="#lily"/></svg>
+        </div>
+        <div class="copy reveal">
+          <p class="no">No. II</p>
+          <h2>Erna</h2>
+          <p class="flower-name">Lily of the Valley</p>
+          <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+          <p class="lead">Lily of the Valley (Convallaria majalis, atau dikenal juga sebagai bakung lembah) umumnya melambangkan kemurnian, ketulusan, kepolosan, kerendahan hati, dan kembalinya kebahagiaan. Warna putihnya yang mungil berbentuk lonceng sering dikaitkan dengan awal yang baru serta keberuntungan.</p>
+          <p>Dalam bahasa bunga (floriography) zaman Victoria, bunga ini sering diberikan sebagai tanda harapan akan sukacita atau kebahagiaan yang datang kembali.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span class="pearl"></span>
+      <svg class="flourish"><use href="#flourish"/></svg>
+      <span class="pearl"></span>
+    </div>
+
+    <!-- ====== ODETTE ====== -->
+    <section class="character theme-odette" id="odette">
+      <svg class="bg-rose" aria-hidden="true"><use href="#rose"/></svg>
+      <svg class="sprig sprig-a" aria-hidden="true"><use href="#sprig"/></svg>
+      <div class="wrap">
+        <div class="plate reveal">
+          <img class="plate-vine" src="img/botanical-engraving.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="plate-mark" aria-hidden="true">Botanical<br>portrait</span>
+          <figure class="portrait">
+            <img src="img/odette-portrait.jpeg" alt="Ilustrasi Odette bergaun putih dengan latar langit dan laut" width="736" height="838" loading="lazy" decoding="async">
+            <img class="frame-flowers" src="img/odette-ornament.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </figure>
+          <figure class="bloom">
+            <img src="img/odette-flower.png" alt="Bunga iris ungu" width="269" height="325" loading="lazy" decoding="async">
+            <figcaption>FLORA &nbsp; / &nbsp; <i>Iris</i></figcaption>
+          </figure>
+          <svg class="plate-connector" viewBox="0 0 180 150" aria-hidden="true"><path d="M5 140C37 126 38 65 96 54S151 22 171 6M78 59c-18-4-22-14-22-23 14 1 24 9 22 23ZM111 50c2-15 12-22 23-21-2 13-11 20-23 21ZM36 111c-12-1-17-7-18-15 9 0 16 5 18 15Z"/></svg>
+          <svg class="rose-orn" aria-hidden="true"><use href="#rose"/></svg>
+        </div>
+        <div class="copy reveal">
+          <p class="no">No. III</p>
+          <h2>Odette</h2>
+          <p class="flower-name">Iris Flower</p>
+          <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+          <p class="lead">Iris flower atau bunga iris, yaitu jenis tanaman berbunga dari famili Iridaceae yang terkenal dengan kelopaknya yang unik dan sering melambangkan kepercayaan, kebijaksanaan, harapan, keberanian, serta pesan.</p>
+          <p>Dalam bahasa bunga (floriography), bunga iris ungu melambangkan kebijaksanaan, kerajaan, martabat, dan kekaguman. Warna ungunya yang anggun juga sering dikaitkan dengan rasa hormat yang mendalam dan pencapaian besar.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true">
+      <span class="pearl"></span>
+      <svg class="flourish"><use href="#flourish"/></svg>
+      <span class="pearl"></span>
+    </div>
+
+    <!-- ====== LEONOR ====== -->
+    <section class="character theme-leonor flip" id="leonor">
+      <svg class="bg-rose" aria-hidden="true"><use href="#rose"/></svg>
+      <svg class="sprig sprig-a" aria-hidden="true"><use href="#sprig"/></svg>
+      <div class="wrap">
+        <div class="plate reveal">
+          <img class="plate-vine" src="img/botanical-engraving.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span class="plate-mark" aria-hidden="true">Botanical<br>portrait</span>
+          <figure class="portrait">
+            <img src="img/leonor-portrait.jpg" alt="Ilustrasi Leonor dengan gaun merah" width="720" height="822" loading="lazy" decoding="async">
+            <img class="frame-flowers" src="img/leonor-ornament.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          </figure>
+          <figure class="bloom">
+            <img src="img/leonor-flower.png" alt="Bunga mawar merah" width="269" height="324" loading="lazy" decoding="async">
+            <figcaption>FLORA &nbsp; / &nbsp; <i>Rosa</i></figcaption>
+          </figure>
+          <svg class="plate-connector" viewBox="0 0 180 150" aria-hidden="true"><path d="M5 140C37 126 38 65 96 54S151 22 171 6M78 59c-18-4-22-14-22-23 14 1 24 9 22 23ZM111 50c2-15 12-22 23-21-2 13-11 20-23 21ZM36 111c-12-1-17-7-18-15 9 0 16 5 18 15Z"/></svg>
+          <svg class="rose-orn" aria-hidden="true"><use href="#rose"/></svg>
+        </div>
+        <div class="copy reveal">
+          <p class="no">No. IV</p>
+          <h2>Leonor</h2>
+          <p class="flower-name">Roses</p>
+          <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+          <p class="lead">Red Rose atau bunga mawar merah dikenal luas sebagai simbol cinta, gairah, romansa, dan penghormatan. Dalam floriography (bahasa bunga), mawar merah melambangkan cinta romantis yang mendalam, gairah, hasrat, dan pengabdian tulus. Makna ini sudah bertahan lama sejak tradisi klasik hingga era Victoria, ketika bunga dipakai untuk menyampaikan perasaan yang sulit diucapkan langsung.</p>
+          <p>Warna merah tua / burgundy biasanya mengarah pada romansa yang lebih dalam dan bermakna, meski di beberapa tafsir lama juga dikaitkan dengan rasa malu atau duka cita.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="site-footer">
+    <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+    <p class="design-credit">Web design by TempePeresss</p>
+  </footer>
+
+  <audio id="floral-music" src="img/music.mp3" loop preload="none"></audio>
+  <button class="music-button" id="music-toggle" type="button" aria-label="Musik latar" aria-pressed="false" aria-describedby="music-status">
+    <svg class="music-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M13 21.7V8.8l11-2.6v12.2M13 11.8l11-2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="9.8" cy="22.3" rx="3.4" ry="2.5" transform="rotate(-18 9.8 22.3)" fill="currentColor"/>
+      <ellipse cx="20.8" cy="19.1" rx="3.4" ry="2.5" transform="rotate(-18 20.8 19.1)" fill="currentColor"/>
+      <path class="music-slash" d="M5.5 5.5l21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <span id="music-status" class="visually-hidden" role="status" aria-live="polite"></span>
+  <script src="script.js?v=3"></script>
+</body>
+</html>
