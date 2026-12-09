@@ -1,0 +1,52 @@
+.site-moon-bunny{--edition-bg:#171e32;--edition-sidebar:#10172a;--edition-topbar:#141c2e;--edition-card:#222b40;--edition-active:#303851;--edition-line:#50516a;--edition-ink:#f3eddf;--edition-muted:#b9bbcb;--edition-accent:#e3c989;--edition-button:#d7be81;--edition-button-text:#22253a}
+.site-moon-bunny .brand-mark{background:transparent;border:1px solid #d8c38f;color:#ead6a2}.site-moon-bunny .brand strong{font-family:'MQ Script',cursive;font-size:34px;letter-spacing:0;color:#f2dfb4}.site-moon-bunny .nav-item.selected{border-left:2px solid #d4bd83}.site-moon-bunny .nav-item:hover{background:#2b344c}.site-moon-bunny .side-quote{border:1px solid #82745a;box-shadow:inset 0 0 0 4px #10172a,inset 0 0 0 5px #625b56}.site-moon-bunny .button{border-radius:1px;box-shadow:inset 0 0 0 2px #ffffff35,0 4px 0 #6d5b44}.site-moon-bunny .button:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #ffffff35,0 1px 0 #6d5b44}.site-moon-bunny .button.outline{box-shadow:none}.site-moon-bunny .continue-card,.site-moon-bunny .setting-card,.site-moon-bunny .journal-grid article{border-radius:0;box-shadow:inset 0 0 0 4px #222b40,inset 0 0 0 5px #867858}.site-moon-bunny .progress-bar span,.site-moon-bunny .detail-progress span{background:#ddc88e}.site-moon-bunny .hero-moon-bunny{background:#131b30;border:1px solid #7b715e;box-shadow:inset 0 0 0 6px #131b30,inset 0 0 0 7px #564f50;color:#f4e9d4}.site-moon-bunny .hero-moon-bunny .edition-hero-copy{padding-left:50px}.site-moon-bunny .edition-kicker,.site-moon-bunny .edition-caption,.site-moon-bunny .edition-wordmark small{color:#d9c698}.site-moon-bunny .edition-wordmark{color:#f8e8c0;font-family:'MQ Script',cursive;font-size:42px;letter-spacing:0;line-height:.8}.site-moon-bunny .edition-wordmark small{line-height:2}.site-moon-bunny .edition-hero h1 em{font-family:'MQ Script',cursive;font-style:normal;font-size:1.1em;color:#e6cf9e;line-height:1.1}.site-moon-bunny .edition-hero p{color:#c8cad4}.site-moon-bunny .edition-hero-art{background:radial-gradient(ellipse at center,#62577e55,transparent 70%);overflow:hidden}.site-moon-bunny .theme-gallery-head p,.site-moon-bunny .theme-gallery-note p{color:#c3c5d0}.site-moon-bunny .gallery-index{color:#d8c494;border-color:#756d61}.site-moon-bunny .home-bottom,.site-moon-bunny .collection-label{color:#b8b5bd}.site-moon-bunny .book-info p,.site-moon-bunny .book-info small{color:#c5c5d0}.site-moon-bunny .shelf-topline p{color:#c0c2cf}
+.app-shell.site-moon-bunny .brand strong{font-family:'MQ Script',cursive;font-size:34px;letter-spacing:0;color:#f2dfb4}
+@media(max-width:700px){.site-moon-bunny .hero-moon-bunny .edition-hero-copy{padding:32px 26px 24px}}
+
+/* A little illustrated night sky, kept separate from the functional reader. */
+.site-moon-bunny .main{
+  background-image:radial-gradient(ellipse at 95% 5%,#54476a30,transparent 33%),radial-gradient(ellipse at 12% 75%,#35335325,transparent 34%);
+}
+.site-moon-bunny .sidebar{background-image:radial-gradient(ellipse at 70% 12%,#564b7138,transparent 42%)}
+.site-moon-bunny .nav-item.selected{position:relative;background:linear-gradient(90deg,#45405d,#303851 85%)}
+.site-moon-bunny .nav-item.selected::after{content:'☾';margin-left:auto;color:#e8d5a7;font:17px Georgia,serif}
+.site-moon-bunny .nav-item.selected small{margin-left:auto}
+.site-moon-bunny .nav-item.selected small + *{margin-left:0}
+.site-moon-bunny .hero-moon-bunny{
+  background:radial-gradient(ellipse at 75% 44%,#3c3558 0%,#1b213b 43%,#141b30 78%);
+  border-color:#aa9876;box-shadow:inset 0 0 0 6px #131b30,inset 0 0 0 7px #87795f,0 15px 45px #090d1b55;
+}
+.site-moon-bunny .hero-moon-bunny::before,.site-moon-bunny .hero-moon-bunny::after{
+  position:absolute;z-index:2;pointer-events:none;color:#dac492;font:18px Georgia,serif;opacity:.8;
+}
+.site-moon-bunny .hero-moon-bunny::before{content:'✧';top:15px;left:17px}
+.site-moon-bunny .hero-moon-bunny::after{content:'✧';bottom:13px;right:17px}
+.site-moon-bunny .edition-hero-art{background:radial-gradient(ellipse at 53% 50%,#80709b55,transparent 67%);overflow:hidden}
+.bunny-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bunny-illustration{position:absolute;inset:0;background:url('../assets/themes/moon-bunny-cute.webp') center/contain no-repeat;mask-image:radial-gradient(ellipse at center,#000 46%,transparent 76%);z-index:1}
+.bunny-halo{position:absolute;inset:20% 18%;border-radius:50%;background:radial-gradient(ellipse,#e6d6ca2e,transparent 68%);animation:bunny-glow 8s ease-in-out infinite}
+.sky-star{position:absolute;z-index:3;color:#fae6b1;text-shadow:0 0 9px #fbe8bba6;animation:bunny-twinkle 5s ease-in-out infinite;line-height:1}
+.sky-star-one{top:16%;left:17%;font-size:15px}.sky-star-two{top:25%;right:12%;font-size:19px;animation-delay:-1.7s}.sky-star-three{bottom:24%;left:10%;font-size:11px;animation-delay:-3.4s}.sky-star-four{bottom:16%;right:16%;font-size:14px;animation-delay:-2.3s}
+.sky-cloud{position:absolute;z-index:2;width:32%;height:35px;border-radius:50%;opacity:.28;background:radial-gradient(ellipse,#dfd7f1aa,transparent 70%);animation:bunny-drift 11s ease-in-out infinite alternate}
+.sky-cloud-one{bottom:11%;left:5%}.sky-cloud-two{bottom:8%;right:5%;width:27%;animation-delay:-5s}
+.site-moon-bunny .edition-kicker span{color:#f0dba7;text-shadow:0 0 8px #f7d999b3}
+.site-moon-bunny .section-head{position:relative;padding-top:19px}
+.site-moon-bunny .section-head::before{content:'✧  ·  ☾  ·  ✧';position:absolute;top:-15px;left:0;color:#d2bd90;font:14px Georgia,serif;letter-spacing:5px}
+.site-moon-bunny .section-head h2{letter-spacing:.01em}
+.site-moon-bunny .continue-card,.site-moon-bunny .empty-continue{background-image:linear-gradient(135deg,#ffffff08,transparent 60%);transition:transform .22s ease,box-shadow .22s ease}
+.site-moon-bunny .continue-card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px #222b40,inset 0 0 0 5px #bda779,0 9px 24px #080d1a55}
+.site-moon-bunny .progress-bar{background:#4c4960}.site-moon-bunny .progress-bar span{box-shadow:0 0 8px #e7d096}
+.site-moon-bunny .home-bottom{border-image:linear-gradient(90deg,#766a68,#d5c39888,transparent) 1}
+@keyframes bunny-twinkle{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes bunny-drift{from{transform:translateX(-5px)}to{transform:translateX(7px)}}
+@keyframes bunny-glow{0%,100%{opacity:.6}50%{opacity:1}}
+@media(max-width:700px){
+  .site-moon-bunny .edition-hero-art{height:285px}
+  .sky-star-one,.sky-star-four{display:none}
+  .site-moon-bunny .section-head{padding-top:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bunny-halo,.sky-star,.sky-cloud{animation:none}
+  .site-moon-bunny .continue-card,.site-moon-bunny .empty-continue{transition:none}
+  .site-moon-bunny .continue-card:hover{transform:none}
+}

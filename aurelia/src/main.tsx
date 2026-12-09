@@ -1,0 +1,13 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import App from './App';
+import './styles/app.css';
+import './styles/bookshelf.css';
+import './styles/journal.css';
+import './styles/site-themes.css';
+import './styles/theme-moon-bunny.css';
+import './styles/theme-cottage.css';
+import './styles/theme-luxe.css';
+import './styles/theme-custom.css';
+import './styles/theme-studio.css';
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
