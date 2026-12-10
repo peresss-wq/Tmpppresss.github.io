@@ -2,6 +2,7 @@ package id.moonquill.reader;
 
 import static org.junit.Assert.*;
 import android.util.Base64;
+import android.os.ParcelFileDescriptor;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -15,7 +16,14 @@ import java.io.InputStream;
 
 @RunWith(AndroidJUnit4.class)
 public class PackagedReaderOfflineTest {
+    private void shell(String command) throws Exception {
+        try (ParcelFileDescriptor ignored = InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(command)) { }
+        Thread.sleep(2000);
+    }
     @Test public void startsAndReadsPackagedBookWithoutNetwork() throws Exception {
+        try {
+            shell("svc wifi disable");
+            shell("svc data disable");
         try (WebViewTestHarness web = new WebViewTestHarness()) {
             web.awaitApp();
             // WebView's navigator.onLine may report true even when the device has
@@ -46,6 +54,10 @@ public class PackagedReaderOfflineTest {
             web.awaitJs("document.body.textContent.includes('Place saved to bookmarks.')", 15000);
             web.eval("document.querySelector('button[aria-label=\"Back to library\"]').click();true");
             web.awaitJs("document.querySelector('button[aria-label=\"Read The Quiet Garden\"]')", 15000);
+        }
+        } finally {
+            shell("svc wifi enable");
+            shell("svc data enable");
         }
     }
 }
