@@ -27,13 +27,27 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - name: Check preinstalled Android SDK
+        run: |
+          if [ -z "${ANDROID_HOME:-}" ] || [ ! -d "$ANDROID_HOME" ]; then
+            echo '::error::Android SDK was not found on the runner.'
+            exit 1
+          fi
+          echo "Android SDK available"
       - name: Install dependencies and prepare packaged assets
         run: |
           npm ci
           npm run android:sync
       - name: Compile Android debug APK
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          set +e
+          ./gradlew --no-daemon --console=plain assembleDebug > /tmp/moonquill-gradle.log 2>&1
+          status=$?
+          tail -80 /tmp/moonquill-gradle.log
+          if [ "$status" -ne 0 ]; then
+            python3 -c 'from pathlib import Path; s=Path("/tmp/moonquill-gradle.log").read_text(errors="replace")[-12000:]; print("::error title=Android compilation failed::"+s.replace("%","%25").replace("\r","%0D").replace("\n","%0A"))'
+            exit "$status"
+          fi
         working-directory: aurelia/android
       - name: Upload test-only APK
         uses: actions/upload-artifact@v4
