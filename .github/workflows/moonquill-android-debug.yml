@@ -56,3 +56,81 @@ jobs:
           path: aurelia/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
+  # Keeps a short-lived, unreferenced Git blob so the API-only development environment
+  # can retrieve the debug APK without committing binaries to the project history.
+  retrieve-test-apk:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: moonquill-android-debug
+          path: apk
+      - name: Make debug APK retrievable via GitHub Git Data API
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib
+          data = pathlib.Path('apk/app-debug.apk').read_bytes()
+          pathlib.Path('/tmp/moonquill-blob.json').write_text(json.dumps({'content':base64.b64encode(data).decode('ascii'),'encoding':'base64'}))
+          PY
+          sha=$(gh api --method POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/moonquill-blob.json --jq '.sha')
+          echo "::notice title=Debug APK Git blob::$sha"
+          sha256sum apk/app-debug.apk
+  android-emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: aurelia/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Allow Android emulator hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Prepare app and tests
+        working-directory: aurelia
+        run: |
+          npm ci
+          npm run android:sync
+      - name: Android WebView and translation smoke tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            set +e
+            cd aurelia/android
+            adb shell svc wifi disable
+            adb shell svc data disable
+            ./gradlew --no-daemon --console=plain connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.PackagedReaderOfflineTest > /tmp/moonquill-emulator-offline.log 2>&1
+            offline=$?
+            adb shell svc wifi enable
+            adb shell svc data enable
+            sleep 10
+            ./gradlew --no-daemon --console=plain connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.TranslationDeviceTest > /tmp/moonquill-emulator-translation.log 2>&1
+            translate=$?
+            for f in /tmp/moonquill-emulator-offline.log /tmp/moonquill-emulator-translation.log; do tail -40 "$f"; done
+            if [ "$offline" -ne 0 ] || [ "$translate" -ne 0 ]; then
+              python3 -c 'from pathlib import Path; files=list(Path("app/build/outputs/androidTest-results").rglob("*.xml")); text="\n".join(p.read_text(errors="replace") for p in files) if files else "No instrumentation XML reports found."; logs="\n".join(Path(p).read_text(errors="replace")[-6000:] for p in ["/tmp/moonquill-emulator-offline.log","/tmp/moonquill-emulator-translation.log"]); print("::error title=Android emulator tests failed::"+(text[-12000:]+"\n"+logs[-9000:]).replace("%","%25").replace("\r","%0D").replace("\n","%0A"))'
+              exit 1
+            fi

@@ -1,0 +1,35 @@
+package id.moonquill.reader;
+
+import static org.junit.Assert.*;
+import android.util.Base64;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+
+@RunWith(AndroidJUnit4.class)
+public class PackagedReaderOfflineTest {
+    @Test public void startsAndReadsPackagedBookWithoutNetwork() throws Exception {
+        try (WebViewTestHarness web = new WebViewTestHarness()) {
+            web.awaitApp();
+            assertEquals("false", web.eval("navigator.onLine"));
+            byte[] data;
+            try (InputStream in = InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("two-chapter.epub"); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[4096]; int n; while ((n = in.read(buf)) != -1) out.write(buf, 0, n); data = out.toByteArray();
+            }
+            String base64 = Base64.encodeToString(data, Base64.NO_WRAP);
+            String inject = "(()=>{let s=atob('"+base64+"'),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);let f=new File([a],'two-chapter.epub',{type:'application/epub+zip'}),d=new DataTransfer();d.items.add(f);let e=document.querySelector('input[type=file]');e.files=d.files;e.dispatchEvent(new Event('change',{bubbles:true}));return true})()";
+            assertEquals("true", web.eval(inject));
+            web.awaitJs("document.querySelector('button[aria-label=\"Read The Quiet Garden\"]')", 45000);
+            web.eval("document.querySelector('button[aria-label=\"Read The Quiet Garden\"]').click();true");
+            web.awaitJs("document.querySelector('.epub-host iframe')", 45000);
+            web.awaitJs("document.querySelector('button[aria-label=\"Save bookmark\"]:not(:disabled)')", 45000);
+            web.eval("document.querySelector('button[aria-label=\"Save bookmark\"]').click();true");
+            web.awaitJs("document.body.textContent.includes('Place saved to bookmarks.')", 15000);
+            web.eval("document.querySelector('button[aria-label=\"Back to library\"]').click();true");
+            web.awaitJs("document.querySelector('button[aria-label=\"Read The Quiet Garden\"]')", 15000);
+        }
+    }
+}
