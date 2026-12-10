@@ -4,12 +4,12 @@ set +e
 cd "$(dirname "$0")" || exit 1
 adb shell svc wifi disable
 adb shell svc data disable
-./gradlew --no-daemon --console=plain connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.PackagedReaderOfflineTest > /tmp/moonquill-emulator-offline.log 2>&1
+./gradlew --no-daemon --console=plain :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.PackagedReaderOfflineTest > /tmp/moonquill-emulator-offline.log 2>&1
 offline=$?
 adb shell svc wifi enable
 adb shell svc data enable
 sleep 10
-./gradlew --no-daemon --console=plain connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.TranslationDeviceTest > /tmp/moonquill-emulator-translation.log 2>&1
+./gradlew --no-daemon --console=plain :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.TranslationDeviceTest > /tmp/moonquill-emulator-translation.log 2>&1
 translate=$?
 for f in /tmp/moonquill-emulator-offline.log /tmp/moonquill-emulator-translation.log; do tail -40 "$f"; done
 if [ "$offline" -ne 0 ] || [ "$translate" -ne 0 ]; then

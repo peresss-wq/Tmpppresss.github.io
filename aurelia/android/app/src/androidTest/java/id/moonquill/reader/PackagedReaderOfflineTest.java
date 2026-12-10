@@ -2,6 +2,10 @@ package id.moonquill.reader;
 
 import static org.junit.Assert.*;
 import android.util.Base64;
+import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
@@ -14,7 +18,19 @@ public class PackagedReaderOfflineTest {
     @Test public void startsAndReadsPackagedBookWithoutNetwork() throws Exception {
         try (WebViewTestHarness web = new WebViewTestHarness()) {
             web.awaitApp();
-            assertEquals("false", web.eval("navigator.onLine"));
+            // WebView's navigator.onLine may report true even when the device has
+            // no validated network; check Android connectivity instead.
+            ConnectivityManager manager = (ConnectivityManager) web.activity().getSystemService(Context.CONNECTIVITY_SERVICE);
+            long deadline = System.currentTimeMillis() + 15000;
+            boolean online;
+            do {
+                Network network = manager.getActiveNetwork();
+                NetworkCapabilities caps = network == null ? null : manager.getNetworkCapabilities(network);
+                online = caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+                if (online) Thread.sleep(500);
+            } while (online && System.currentTimeMillis() < deadline);
+            assertFalse("Expected no validated internet connection", online);
             byte[] data;
             try (InputStream in = InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("two-chapter.epub"); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
                 byte[] buf = new byte[4096]; int n; while ((n = in.read(buf)) != -1) out.write(buf, 0, n); data = out.toByteArray();
