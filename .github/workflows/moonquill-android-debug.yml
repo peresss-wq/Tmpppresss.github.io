@@ -56,45 +56,6 @@ jobs:
           path: aurelia/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
-  # Keeps short-lived, unreferenced Git blobs so the API-only development environment
-  # can retrieve the debug APK without committing binaries to the project history.
-  retrieve-test-apk:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: moonquill-android-debug
-          path: apk
-      - name: Make debug APK retrievable via GitHub Git Data API
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          import base64, hashlib, json, pathlib
-          data = pathlib.Path('apk/app-debug.apk').read_bytes()
-          out = pathlib.Path('/tmp/moonquill-parts')
-          out.mkdir()
-          for i in range(0, len(data), 2 * 1024 * 1024):
-              (out / f'{i // (2 * 1024 * 1024):03}.json').write_text(json.dumps({'content':base64.b64encode(data[i:i+2*1024*1024]).decode('ascii'),'encoding':'base64'}))
-          pathlib.Path('/tmp/moonquill-hash').write_text(hashlib.sha256(data).hexdigest())
-          PY
-          : > /tmp/moonquill-shas
-          for part in /tmp/moonquill-parts/*.json; do
-            if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input "$part" --jq '.sha' >> /tmp/moonquill-shas 2>/tmp/moonquill-blob-error; then
-              message=$(tail -c 800 /tmp/moonquill-blob-error | tr '\n' ' ')
-              echo "::warning title=Debug APK retrieval unavailable::$message"
-              exit 0
-            fi
-          done
-          shas=$(paste -sd, /tmp/moonquill-shas)
-          checksum=$(cat /tmp/moonquill-hash)
-          echo "::warning title=Debug APK chunks::$checksum $shas"
-
   android-emulator:
     needs: build
     runs-on: ubuntu-latest
