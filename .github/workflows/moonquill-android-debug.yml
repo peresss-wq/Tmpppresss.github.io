@@ -79,9 +79,13 @@ jobs:
           data = pathlib.Path('apk/app-debug.apk').read_bytes()
           pathlib.Path('/tmp/moonquill-blob.json').write_text(json.dumps({'content':base64.b64encode(data).decode('ascii'),'encoding':'base64'}))
           PY
-          sha=$(gh api --method POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/moonquill-blob.json --jq '.sha')
-          echo "::notice title=Debug APK Git blob::$sha"
-          sha256sum apk/app-debug.apk
+          if sha=$(gh api --method POST "repos/${GITHUB_REPOSITORY}/git/blobs" --input /tmp/moonquill-blob.json --jq '.sha' 2>/tmp/moonquill-blob-error); then
+            echo "::warning title=Debug APK Git blob::$sha"
+            sha256sum apk/app-debug.apk
+          else
+            message=$(tail -c 800 /tmp/moonquill-blob-error | tr '\n' ' ')
+            echo "::warning title=Debug APK retrieval unavailable::$message"
+          fi
   android-emulator:
     needs: build
     runs-on: ubuntu-latest
@@ -109,6 +113,17 @@ jobs:
         run: |
           npm ci
           npm run android:sync
+      - name: Prepare Android command line tools
+        run: |
+          tools="$ANDROID_HOME/cmdline-tools"
+          if [ ! -f "$tools/latest/bin/sdkmanager" ]; then
+            candidate=$(find "$tools" -mindepth 3 -maxdepth 3 -path '*/bin/sdkmanager' -type f | head -1)
+            if [ -z "$candidate" ]; then echo '::error::sdkmanager not found on runner'; exit 1; fi
+            ln -s "$(dirname "$(dirname "$candidate")")" "$tools/latest"
+          fi
+          echo "$tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"
       - name: Android WebView and translation smoke tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -117,20 +132,4 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: |
-            set +e
-            cd aurelia/android
-            adb shell svc wifi disable
-            adb shell svc data disable
-            ./gradlew --no-daemon --console=plain connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.PackagedReaderOfflineTest > /tmp/moonquill-emulator-offline.log 2>&1
-            offline=$?
-            adb shell svc wifi enable
-            adb shell svc data enable
-            sleep 10
-            ./gradlew --no-daemon --console=plain connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=id.moonquill.reader.TranslationDeviceTest > /tmp/moonquill-emulator-translation.log 2>&1
-            translate=$?
-            for f in /tmp/moonquill-emulator-offline.log /tmp/moonquill-emulator-translation.log; do tail -40 "$f"; done
-            if [ "$offline" -ne 0 ] || [ "$translate" -ne 0 ]; then
-              python3 -c 'from pathlib import Path; files=list(Path("app/build/outputs/androidTest-results").rglob("*.xml")); text="\n".join(p.read_text(errors="replace") for p in files) if files else "No instrumentation XML reports found."; logs="\n".join(Path(p).read_text(errors="replace")[-6000:] for p in ["/tmp/moonquill-emulator-offline.log","/tmp/moonquill-emulator-translation.log"]); print("::error title=Android emulator tests failed::"+(text[-12000:]+"\n"+logs[-9000:]).replace("%","%25").replace("\r","%0D").replace("\n","%0A"))'
-              exit 1
-            fi
+          script: bash aurelia/android/ci-emulator.sh
