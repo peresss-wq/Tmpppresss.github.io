@@ -1,3 +1,6 @@
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Local test APKs downloaded from CI
+artifacts/

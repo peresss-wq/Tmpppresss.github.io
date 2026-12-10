@@ -4,7 +4,7 @@
 
 ## Run locally
 
-Requires Node.js 20.19+ or 22.12+ and npm:
+Requires Node.js 22.12+ and npm (the Android tooling dependency requires Node 22):
 
 ```sh
 cd aurelia
@@ -36,7 +36,7 @@ Open Vite's local URL. Use localhost or HTTPS: IndexedDB and Web Crypto require 
 
 - The Theme Studio supports the controls listed above, not a full asset-placement or design system editor: per-component border/shadow controls, decorative asset upload/placement, texture scale and position, multiple uploaded fonts within one theme, and reusable reading-theme presets are not yet available. Theme Studio exports customize the app only; reading and shelf settings are managed separately and are included in full backups.
 - Horizontal stacked books, realistic 3D furniture, decoration-by-decoration placement, additional Moon Bunny variants, and a user-facing reusable SVG/PNG asset manager. Current mixed arrangement only tilts some books; vector decorations are included with select presets and can be shown/hidden as a group.
-- Translation, dictionary, translation history, vocabulary, reading time and detailed reading statistics. No translation provider is configured; the app does not pretend to translate. Genre/collection editing currently supports one label per book, not a collection-management system.
+- Automatic/in-place translation, dictionary, translation history, vocabulary, reading time and detailed reading statistics. The web app has no translation provider. The Android prototype contains an unverified ML Kit bridge and separate per-section view, not an Android-tested translation feature. Genre/collection editing currently supports one label per book, not a collection-management system.
 - Page-turn animations, offline app shell, and synchronization across devices. Existing books are local, but loading the application offline is not guaranteed. Browser storage can be cleared or evicted; keep original EPUB files. Removed or replaced image/font blobs (including assets uploaded to an unsaved draft) can remain in IndexedDB even after no longer being selected; they are included in backups.
 
 ## Architecture
@@ -56,12 +56,16 @@ Open Vite's local URL. Use localhost or HTTPS: IndexedDB and Web Crypto require 
 - `src/components/BookDetails.tsx` and `Cover.tsx`: book detail form and cover/object-URL lifecycle.
 - `src/App.tsx`: shell and library orchestration. CSS is separated into app and shelf styles.
 
+## Android prototype
+
+An initial Capacitor Android project is in `android/`; see [ANDROID.md](ANDROID.md) for build and test instructions and important limitations. **It is not yet a compiled or tested APK.** An Android-only experimental translation bridge and per-section UI are present, but real ML Kit translation and offline behavior have not been tested on Android. The packaged web assets are separate from the deployed web version.
+
 ## Browser regression test
 
-Install a compatible Chromium separately and run `CHROMIUM_PATH=/path/to/chromium npm run test:e2e`. `MOONQUILL_CHROMIUM_FLAGS` can supply space-separated launch flags when needed (for example, `--no-sandbox` in an isolated CI container). The smoke test starts Vite on port 5199, uses an isolated browser context and a synthetic EPUB, and covers draft isolation, theme import/export, backup/legacy restore, corrupt-data protection, reading/bookmarks, mobile width and reduced motion. It is not an exhaustive cross-browser or EPUB compatibility suite.
+Install a compatible Chromium separately and run `CHROMIUM_PATH=/path/to/chromium npm run test:e2e`. `MOONQUILL_CHROMIUM_FLAGS` can supply space-separated launch flags when needed (for example, `--no-sandbox` in an isolated CI container). The smoke test starts Vite on port 5199, uses an isolated browser context and a synthetic EPUB, and covers draft isolation, theme import/export, backup/legacy restore, corrupt-data protection, reading/bookmarks, mobile width and reduced motion. It is not an exhaustive cross-browser or EPUB compatibility suite. After `npm run build`, run `CHROMIUM_PATH=/path/to/chromium npm run test:packaged` for a simulated offline test where bundled assets are fulfilled locally with the browser network disabled; this is not a substitute for Android testing. `npm run test:translation` tests the translation UI and splitting with a fake native bridge, not ML Kit.
 
 ## Next development boundaries
 
-Translation providers must be opt-in, accept only explicitly selected text, and disclose network requests, credential handling and errors. CFI-anchored annotations and journal entries should be stored separately from immutable book bytes. Further theme editor work should preserve versioned validation, local assets, and the separation between draft and applied state. Offline support requires a versioned service worker for app assets and explicit cache/storage testing.
+Translation must be opt-in and disclose what text is translated and any model downloads, network requests, credentials and errors. The planned reader mode may translate the current chapter with user consent, not just selected text. CFI-anchored annotations and journal entries should be stored separately from immutable book bytes. Further theme editor work should preserve versioned validation, local assets, and the separation between draft and applied state. Offline support requires a versioned service worker for app assets and explicit cache/storage testing.
 
 Cormorant Garamond, Great Vibes and Manrope are distributed under the SIL Open Font License; their license texts are in `src/assets/fonts/`. The hero illustrations are AI-generated assets created for this project. EPUB.js is BSD-2-Clause; its `@xmldom/xmldom` dependency is overridden to the patched 0.8.15 release and targeted EPUB regression tests are included; JSZip is dual MIT/GPL-3.0. Dependency licenses are available in `node_modules` after installation. Decorative SVGs and CSS in this project are project assets.

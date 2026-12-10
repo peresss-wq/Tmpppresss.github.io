@@ -8,9 +8,14 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test:e2e": "node tests/smoke.mjs",
-    "build:pages": "tsc -b && vite build --outDir ../moonquill --emptyOutDir"
+    "build:pages": "tsc -b && vite build --outDir ../moonquill --emptyOutDir",
+    "android:sync": "npm run build && cap sync android",
+    "test:packaged": "node tests/packaged-offline.mjs",
+    "test:translation": "node tests/translation.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
     "epubjs": "0.3.93",
     "jszip": "3.10.1",
     "lucide-react": "^0.468.0",
@@ -18,6 +23,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.3",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
@@ -26,6 +32,7 @@
     "vite": "^6.0.1"
   },
   "overrides": {
-    "@xmldom/xmldom": "0.8.15"
+    "@xmldom/xmldom": "0.8.15",
+    "tar": "^8.1.7"
   }
 }
